@@ -1,0 +1,260 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><title>三角函数的应用</title><style>
+@page { size:A4; margin:14mm 15mm 16mm; }
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:#fff; }
+body { color:#111; font-family:"DengXian","Microsoft YaHei",sans-serif; font-size:9.5pt; line-height:1.6; }
+h1 { font-size:22pt; line-height:1.2; margin:0 0 2.5mm; font-weight:700; }
+h2 { font-size:13.2pt; line-height:1.3; margin:6mm 0 2.2mm; font-weight:700; page-break-after:avoid; }
+h3 { font-size:10.8pt; line-height:1.4; margin:4mm 0 1.6mm; font-weight:700; page-break-after:avoid; }
+p { margin:0 0 2mm; }
+ul,ol { margin:1mm 0 2.4mm 5mm; padding:0; }
+li { margin:0 0 1.1mm; }
+mark { color:inherit; padding:0 2px; }
+mark.y { background:linear-gradient(transparent 48%,#ffe97a 48%); }
+mark.g { background:linear-gradient(transparent 48%,#bfe9d8 48%); }
+mark.p { background:linear-gradient(transparent 48%,#ffc9d8 48%); }
+.eyebrow { font-family:Georgia,serif; font-size:8pt; letter-spacing:.16em; color:#555; margin:0 0 2mm; }
+.sub { font-size:12.5pt; color:#333; margin:0 0 3mm; }
+.lead { font-size:9.8pt; border-left:3px solid #111; padding-left:4mm; margin:0 0 4mm; }
+.small { font-size:8.4pt; color:#444; }
+.toc { border-top:2px solid #111; border-bottom:2px solid #111; padding:3.5mm 0 2.5mm; margin:4mm 0 0; }
+.toc-title { font-family:Georgia,serif; font-size:11.5pt; font-weight:700; margin:0 0 2.5mm; display:flex; justify-content:space-between; }
+.toc-title span { font-family:"DengXian",sans-serif; font-size:8pt; letter-spacing:.12em; color:#555; font-weight:400; }
+.toc-row { display:flex; align-items:baseline; gap:3mm; font-size:9.3pt; padding:1.1mm 0; }
+.toc-num { font-family:Georgia,serif; color:#666; width:6mm; text-align:right; }
+.toc-title-text { max-width:142mm; }
+.toc-dots { flex:1; border-bottom:1px dotted #999; margin:0 2mm 1mm; }
+.pg { width:13mm; text-align:right; font-family:Georgia,serif; }
+.theorem { border:1px solid #111; padding:3.2mm 4mm; margin:2.5mm 0 3mm; page-break-inside:avoid; }
+.theorem h3 { margin-top:0; }
+.formula { font-family:Georgia,"Times New Roman",serif; font-size:10.4pt; line-height:1.65; border-top:1px solid #bbb; padding-top:1.8mm; margin-top:1.5mm; }
+.formula b { font-family:"DengXian",sans-serif; font-size:9pt; }
+.fig { margin:2.5mm 0; page-break-inside:avoid; }
+.fig svg { display:block; width:100%; height:auto; }
+.fig-cap { font-size:8pt; color:#444; text-align:center; margin-top:.8mm; }
+.fig-row { display:grid; grid-template-columns:1.08fr .92fr; gap:5mm; align-items:center; page-break-inside:avoid; }
+.tool { border-left:3px solid #111; padding:2mm 3mm; background:#f6f6f6; margin:2.5mm 0; page-break-inside:avoid; }
+.tool b { font-weight:700; }
+table { width:100%; border-collapse:collapse; margin:2mm 0 3mm; font-size:8.7pt; page-break-inside:avoid; }
+th,td { border:1px solid #111; padding:1.6mm 2mm; vertical-align:top; text-align:left; }
+th { background:#e9e9e9; font-weight:700; }
+.practice { page-break-before:always; page-break-after:always; min-height:245mm; }
+.practice-title { font-size:13.2pt; margin:0 0 2mm; }
+.practice-note { font-size:8.4pt; color:#555; margin:0 0 3mm; }
+.qimg { display:block; max-width:160mm; max-height:112mm; width:auto; height:auto; margin:0 auto; border:1px solid #ddd; padding:1.5mm; background:#fff; }
+.answer { page-break-before:always; page-break-after:always; }
+.answer-title { font-size:13.2pt; margin:0 0 2mm; }
+.framework { border:1px solid #111; padding:3mm 4mm; margin:0 0 3mm; background:#f7f7f7; page-break-inside:avoid; }
+.framework .fline { margin:1.2mm 0; font-size:9.2pt; }
+.framework .fline b { font-weight:700; }
+.purpose { font-size:8.5pt; color:#444; margin-left:4mm; }
+.biggroup { margin:2.8mm 0 0; page-break-inside:avoid; }
+.biggroup h4 { font-size:9.7pt; margin:0 0 1.2mm; font-weight:700; border-bottom:1px solid #bbb; padding-bottom:.8mm; }
+.substep { display:flex; gap:2mm; margin:0 0 1.3mm; font-size:9.1pt; }
+.snum { font-family:Georgia,serif; color:#666; min-width:7mm; font-weight:700; }
+.substep .why { color:#444; font-size:8.6pt; }
+.answer-final { border-top:2px solid #111; margin-top:3mm; padding-top:2mm; font-weight:700; }
+.cheat { page-break-before:always; }
+.index { font-size:8.2pt; color:#555; margin-top:3mm; }
+.newpage { page-break-before:always; }
+.qplaceholder { margin:6mm auto 0; width:160mm; height:95mm; border:1px dashed #777; display:flex; align-items:center; justify-content:center; color:#777; font-size:9pt; background:#fafafa; }
+.badge { display:inline-block; border:1px solid #111; font-family:Georgia,serif; font-size:7pt; padding:0 1.4mm; margin-left:2mm; vertical-align:1px; letter-spacing:.04em; }
+.badge.b2 { background:#fff; color:#111; }
+.badge.b3 { background:#111; color:#fff; }
+.badge.both { background:#ffe97a; color:#111; }
+.answer-shot { page-break-before:always; page-break-after:always; }
+.snapnote { font-size:8.4pt; color:#555; margin:0 0 3mm; }
+.simg { display:block; max-width:160mm; max-height:205mm; width:auto; height:auto; margin:0 auto 3mm; border:1px solid #ddd; padding:1.2mm; background:#fff; }
+.simg.two { max-width:128mm; max-height:105mm; }
+.snap-label { font-family:Georgia,serif; font-size:8.2pt; color:#555; text-align:center; margin:0 0 1mm; }
+</style></head><body>
+<div class="eyebrow">DSE MATHEMATICS · TRIGONOMETRY</div>
+<h1><mark class="y">三角函数的应用</mark></h1>
+<p class="sub">由平面到立体：把 3D 问题化回 2D 三角形</p>
+<p class="lead">每个知识点先给“定理 + 公式 + 图”，再做一题；题目用题库原题，答案另开一页，先给大步骤框架，再拆小步骤。</p>
+<div class="toc"><div class="toc-title">目录 <span>CONTENTS</span></div><div class="toc-row"><span class="toc-num">1</span><span class="toc-title-text">核心思想：3D 只是 2D 的伪装 <span class="badge both">2D + 3D</span></span><span class="toc-dots"></span><span class="pg" data-sid="core"> 2</span></div>
+<div class="toc-row"><span class="toc-num">2</span><span class="toc-title-text">公式与选择：先判断有没有直角 <span class="badge both">2D + 3D</span></span><span class="toc-dots"></span><span class="pg" data-sid="formulas"> 3</span></div>
+<div class="toc-row"><span class="toc-num">3</span><span class="toc-title-text">解题五步法 <span class="badge both">2D + 3D</span></span><span class="toc-dots"></span><span class="pg" data-sid="steps"> 4</span></div>
+<div class="toc-row"><span class="toc-num">4</span><span class="toc-title-text">2D 基础：SOH-CAH-TOA 与余弦公式 <span class="badge b2">2D</span></span><span class="toc-dots"></span><span class="pg" data-sid="twod"> 5</span></div>
+<div class="toc-row"><span class="toc-num">5</span><span class="toc-title-text">线面角：垂足与投影 <span class="badge b3">3D</span></span><span class="toc-dots"></span><span class="pg" data-sid="lineplane"> 8</span></div>
+<div class="toc-row"><span class="toc-num">6</span><span class="toc-title-text">二面角与角锥的高 <span class="badge b3">3D</span></span><span class="toc-dots"></span><span class="pg" data-sid="dihedral">11</span></div>
+<div class="toc-row"><span class="toc-num">7</span><span class="toc-title-text">三角测量：仰角与俯角 <span class="badge b3">3D</span></span><span class="toc-dots"></span><span class="pg" data-sid="measure">14</span></div>
+<div class="toc-row"><span class="toc-num">8</span><span class="toc-title-text">公式速查表 <span class="badge both">2D + 3D</span></span><span class="toc-dots"></span><span class="pg" data-sid="cheat">17</span></div></div>
+<p class="index">每节后：练习（原题）→ 答案（另页）。题目编号保留题库原编号，方便对照。</p>
+
+<h2 class="newpage" id="core"><mark class="g">1. 核心思想：3D 只是 2D 的伪装</mark> <span class="badge both">2D + 3D</span></h2>
+<p>立体几何题看起来复杂，实际通常只做三件事：找出包含目标角或长度的三角形，把它画成平面图，再用公式。</p>
+<div class="tool"><b>一句话：</b>不要解 3D，要解藏在 3D 里的 2D 三角形。找不到三角形时，就作垂线、连中点或连对角线。</div>
+<h3>三个动作</h3>
+<ol>
+<li><b>找：</b>找出包含目标角或目标长度的三角形。</li>
+<li><b>画：</b>把该三角形另画成平面图，标上已知长度、角度和直角。</li>
+<li><b>补：</b>用其他面或底面的资料（通常是 Pythagoras）补边，再求角。</li>
+</ol>
+
+<h2 class="newpage" id="formulas"><mark class="g">2. 公式与选择：先判断有没有直角</mark> <span class="badge both">2D + 3D</span></h2>
+<p>先看三角形有没有直角。有直角 → Pythagoras / SOH-CAH-TOA；没有直角 → 正弦或余弦公式。不要一看到 3D 就直接套余弦公式。</p>
+<table>
+<tr><th style="width:25%">工具</th><th style="width:38%">公式</th><th>什么时候用</th></tr>
+<tr><td>毕氏定理</td><td class="formula">a² + b² = c²</td><td>直角三角形，已知两边求第三边。</td></tr>
+<tr><td>SOH-CAH-TOA</td><td class="formula">sin θ = 对边/斜边<br>cos θ = 邻边/斜边<br>tan θ = 对边/邻边</td><td>直角三角形，已知边求角或已知角求边。</td></tr>
+<tr><td>正弦公式</td><td class="formula">a / sin A = b / sin B = c / sin C</td><td>非直角三角形，已知两角一边，或两边及其中一边的对角。</td></tr>
+<tr><td>余弦公式</td><td class="formula">a² = b² + c² − 2bc cos A</td><td>非直角三角形，已知两边及夹角，或三边求角。</td></tr>
+<tr><td>三角形面积</td><td class="formula">面积 = ½ ab sin C</td><td>已知两边及夹角；或配合希罗公式求高。</td></tr>
+<tr><td>投影长度</td><td class="formula">投影 = L cos θ</td><td>线段与平面成 θ 角时，求它在平面上的影子长度。</td></tr>
+</table>
+
+<h2 class="newpage" id="steps"><mark class="g">3. 解题五步法</mark> <span class="badge both">2D + 3D</span></h2>
+<ol>
+<li><b>定目标：</b>标出要求的角或长度，写明是哪一个角，例如 ∠GAC。</li>
+<li><b>找平面：</b>找出包含它的三角形；求线面角时先作垂线找垂足。</li>
+<li><b>画平面图：</b>把三角形单独画出来，已知长度、角度、直角全部标上。</li>
+<li><b>补边：</b>用其他面、底面或对角线，通常用 Pythagoras，补上未知边。</li>
+<li><b>求解：</b>直角三角形用 SOH-CAH-TOA；非直角三角形用正弦或余弦公式。</li>
+</ol>
+<div class="tool"><b>检查：</b>角度通常在 0° 到 90° 之间；长度不可能是负值；投影通常比原线段短，除非线段平行于平面。</div>
+
+<h2 class="newpage" id="twod"><mark class="g">4. 2D 基础：SOH-CAH-TOA 与余弦公式</mark> <span class="badge b2">2D</span></h2>
+<div class="theorem">
+<h3>SOH-CAH-TOA 到底是什么</h3>
+<p>它不是三个新公式，而是三个“边与边的比”的记忆法。先认清楚直角三角形三条边的名字：</p>
+<div class="fig-row"><div class="fig"><svg viewBox="0 0 360 230"><polygon points="70,185 310,185 70,55" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/><path d="M70 170 L85 170 L85 185" fill="none" stroke="#111" stroke-width="1.4"/><path d="M286 185 A24 24 0 0 0 281 169" fill="none" stroke="#111" stroke-width="1.2"/><text x="58" y="203" font-size="13">A</text><text x="316" y="203" font-size="13">B</text><text x="58" y="49" font-size="13">C</text><text x="72" y="124" font-size="11" fill="#444">对边 AC</text><text x="166" y="203" font-size="11" fill="#444">邻边 AB</text><text x="190" y="105" font-size="11" fill="#444">斜边 BC</text><text x="288" y="176" font-size="13">θ</text></svg><div class="fig-cap">相对于角 θ：AC 是对边，AB 是邻边，BC 是斜边。</div></div><div><p><b>斜边：</b>直角对面、最长的那条，永远是 BC。</p><p><b>对边：</b>角 θ 对面那条，这里是 AC。</p><p><b>邻边：</b>紧挨着角 θ、但不是斜边的那条，这里是 AB。</p></div></div>
+<div class="formula"><b>SOH：</b>sin θ = 对边 / 斜边 = AC / BC<br><b>CAH：</b>cos θ = 邻边 / 斜边 = AB / BC<br><b>TOA：</b>tan θ = 对边 / 邻边 = AC / AB</div>
+</div>
+<div class="tool"><b>为什么叫 SOH-CAH-TOA：</b>S-O-H = Sin = Opposite / Hypotenuse；C-A-H = Cos = Adjacent / Hypotenuse；T-O-A = Tan = Opposite / Adjacent。三个字母分别代表“函数—对边—斜边/邻边”的配对。</div>
+<p><b>微例：</b>若 AC=3、AB=4、BC=5，则 sinθ=3/5，cosθ=4/5，tanθ=3/4，θ≈36.9°。θ 换了，对边和邻边也跟着换；斜边永远是直角对面那条。</p>
+<div class="theorem">
+<h3>余弦公式：已知三边求角</h3>
+<p>三角形三边都知道，但不知道任何角时，用余弦公式。公式中的 A 是边 a 的对角。</p>
+<div class="formula">a² = b² + c² − 2bc cos A<br>cos A = (b² + c² − a²) / (2bc)</div>
+</div>
+<p class="small">判断：cos A 为负 → A 是钝角；cos A 为正 → A 是锐角。考试通常要求 nearest degree。</p>
+<div class="practice">
+<h2 class="practice-title"><mark class="y">练习 1 · 余弦公式</mark> <span class="badge b2">2D</span></h2>
+<p class="practice-note">原题截图位置。先自己作答；答案在下一页。</p>
+<div class="qplaceholder">在此放入题库原题截图（上方居中）</div>
+</div>
+<div class="answer">
+<h2 class="answer-title"><mark class="y">答案 1 · 余弦公式</mark> <span class="badge b2">2D</span></h2>
+<div class="framework"><b>答题框架</b><div class="fline"><b>大 Step 1 · 判断题型</b><br><span class="purpose">已知三边求角 → 余弦公式。</span></div><div class="fline"><b>大 Step 2 · 代入并判断角的大小</b><br><span class="purpose">先算 cos A，再由正负判断锐角/钝角。</span></div><div class="fline"><b>大 Step 3 · 取近似值</b><br><span class="purpose">按题目要求取 nearest degree。</span></div></div>
+<div class="biggroup"><h4>大 Step 1 · 选对公式</h4>
+<div class="substep"><span class="snum">1.1</span><div>三边 AB=4、AC=5、BC=7 都知道，要求 ∠A。∠A 的对边是 BC=7。</div></div>
+<div class="substep"><span class="snum">1.2</span><div>用余弦公式：<b>cos A = (AB² + AC² − BC²) / (2·AB·AC)</b>。<span class="why">作用：把“三边”转成“一个角的余弦”。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 2 · 代入并判断</h4>
+<div class="substep"><span class="snum">2.1</span><div>cos A = (4² + 5² − 7²) / (2·4·5) = (16+25−49)/40 = −8/40 = −0.2。</div></div>
+<div class="substep"><span class="snum">2.2</span><div>cos A 为负，所以 ∠A 是钝角；A = cos⁻¹(−0.2) = 101.5369…°。<span class="why">作用：由余弦值的正负先判断角的大小，避免答案明显不合理。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 3 · 取近似值</h4>
+<div class="substep"><span class="snum">3.1</span><div>nearest degree：102°。<span class="why">作用：符合题目精度要求。</span></div></div></div>
+<div class="answer-final">答案：∠A ≈ 102°。</div>
+</div>
+
+<h2 class="newpage" id="lineplane"><mark class="g">5. 线面角：垂足与投影</mark> <span class="badge b3">3D</span></h2>
+<div class="theorem">
+<h3>线面角定理</h3>
+<p>直线与平面所成的角，等于这条直线与它在平面上的投影之间的角。先找垂足，再连投影。</p>
+<div class="formula">tan θ = 垂直高度 / 投影长度</div>
+<div class="fig"><svg viewBox="0 0 360 220"><line x1="25" y1="172" x2="338" y2="172" stroke="#111" stroke-width="1.6"/><text x="300" y="194" font-size="12">平面 π</text><line x1="88" y1="172" x2="252" y2="48" stroke="#111" stroke-width="2.2"/><line x1="252" y1="48" x2="252" y2="172" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="88" y1="172" x2="252" y2="172" stroke="#111" stroke-width="2"/><path d="M252 156 L236 156 L236 172" fill="none" stroke="#111" stroke-width="1.2"/><path d="M112 172 A28 28 0 0 0 106 156" fill="none" stroke="#111" stroke-width="1.2"/><text x="257" y="44" font-size="13">P</text><text x="76" y="166" font-size="13">Q</text><text x="257" y="188" font-size="13">F</text><text x="118" y="153" font-size="13">θ</text><text x="150" y="160" font-size="11" fill="#555">投影</text></svg><div class="fig-cap">P 在直线上，F 是垂足，Q 是直线与平面的交点；θ = ∠PQF。</div></div>
+</div>
+<p class="small">关键：垂足 F 必须是从直线上一点向平面作的垂线；投影是 QF，不是 QP。</p>
+<div class="practice">
+<h2 class="practice-title"><mark class="y">练习 2 · 线面角</mark> <span class="badge b3">3D</span></h2>
+<p class="practice-note">原题截图位置。先自己作答；答案在下一页。</p>
+<div class="qplaceholder">在此放入题库原题截图（上方居中）</div>
+</div>
+<div class="answer">
+<h2 class="answer-title"><mark class="y">答案 2 · 线面角（只做 (c)）</mark> <span class="badge b3">3D</span></h2>
+<div class="framework"><b>答题框架</b><div class="fline"><b>大 Step 1 · 找线面角的三个点</b><br><span class="purpose">B 在线上，D 是 BD 与平面 Π 的交点，E 是 B 的垂足。</span></div><div class="fline"><b>大 Step 2 · 在直角△BDE 补边</b><br><span class="purpose">BD 是正方形对角线；BE 已知；用 Pythagoras 求 ED。</span></div><div class="fline"><b>大 Step 3 · 用 tan 求角</b><br><span class="purpose">tan∠BDE = BE/ED。</span></div></div>
+<div class="biggroup"><h4>大 Step 1 · 找垂足与投影</h4>
+<div class="substep"><span class="snum">1.1</span><div>BD 与平面 Π 交于 D；B 在平面上的垂足是 E。所以 DE 是 BD 在平面 Π 上的投影，所求角是 ∠BDE。</div></div>
+<div class="substep"><span class="snum">1.2</span><div>在正方形 ABCD 中，BD = √(3²+3²) = 3√2 m。<span class="why">作用：先拿到斜线 BD 的长度。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 2 · 在直角△BDE 补边</h4>
+<div class="substep"><span class="snum">2.1</span><div>BE = 2 m（B 离平面 2 m）。</div></div>
+<div class="substep"><span class="snum">2.2</span><div>ED² = BD² − BE² = 18 − 4 = 14，所以 ED = √14 m。<span class="why">作用：用 Pythagoras 把投影长度补出来。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 3 · 用 tan 求角</h4>
+<div class="substep"><span class="snum">3.1</span><div>tan∠BDE = BE/ED = 2/√14 = 0.53452…</div></div>
+<div class="substep"><span class="snum">3.2</span><div>∠BDE = tan⁻¹(2/√14) = 28.1255…° ≈ 28.1°。<span class="why">作用：把边长的比转成角度，并取 3 位有效数字。</span></div></div></div>
+<div class="answer-final">答案：BD 与平面 Π 的夹角 ≈ 28.1°。</div>
+</div>
+
+<h2 class="newpage" id="dihedral"><mark class="g">6. 二面角与角锥的高</mark> <span class="badge b3">3D</span></h2>
+<div class="theorem">
+<h3>二面角定理</h3>
+<p>两个平面相交于一条直线。在交线上取一点 X，在两个平面内各画一条与交线垂直、且都经过 X 的直线；这两条直线的夹角就是二面角。</p>
+<div class="formula">XM ⊥ AB，XN ⊥ AB，且 X 相同 → ∠MXN 是二面角</div>
+<div class="fig-row"><div class="fig"><svg viewBox="0 0 360 230"><polygon points="30,58 180,32 180,212 30,188" fill="#f3f3f3" stroke="#111" stroke-width="1.3"/><polygon points="180,32 330,72 330,184 180,212" fill="#fafafa" stroke="#111" stroke-width="1.3"/><line x1="180" y1="32" x2="180" y2="212" stroke="#111" stroke-width="2.2"/><line x1="180" y1="122" x2="82" y2="106" stroke="#111" stroke-width="2"/><line x1="180" y1="122" x2="280" y2="143" stroke="#111" stroke-width="2"/><path d="M158 122 A22 22 0 0 0 165 136" fill="none" stroke="#111" stroke-width="1.2"/><text x="186" y="25" font-size="13">A</text><text x="186" y="226" font-size="13">B</text><text x="166" y="114" font-size="13">X</text><text x="66" y="101" font-size="13">M</text><text x="284" y="140" font-size="13">N</text><text x="190" y="152" font-size="13">θ</text></svg><div class="fig-cap">交线 AB；XM、XN 都垂直于 AB，且交于同一点 X。</div></div><div><div class="tool"><b>三垂线定理（工具）：</b>VO ⊥ 平面 π，OM ⊥ l，M 在 l 上 ⇒ VM ⊥ l。于是 ∠VMO 就是“过 V 和 l 的平面”与 π 的二面角。</div><p class="small">正角锥的侧面与底面夹角，常取底边中点 M：OM ⊥ 底边，VM ⊥ 底边，所以角是 ∠VMO。</p></div></div>
+</div>
+<div class="theorem">
+<h3>正角锥的高</h3>
+<p>正角锥的顶点在底面中心的正上方。连顶点 V 与底面中心 O，得到直角三角形 VOA 或 VOM。</p>
+<div class="formula">VO² = VA² − OA²<br>VO² = VM² − OM²</div>
+<div class="fig-row"><div><p class="small">只有正角锥，垂足才是底面中心。若斜棱长度不同，垂足不一定在中心，不能直接套。</p></div><div class="fig"><svg viewBox="0 0 360 250"><polygon points="72,200 250,178 312,212 132,236" fill="#f3f3f3" stroke="#111" stroke-width="1.3"/><line x1="72" y1="200" x2="250" y2="178" stroke="#111" stroke-width="1.5"/><line x1="250" y1="178" x2="312" y2="212" stroke="#111" stroke-width="1.5"/><line x1="312" y1="212" x2="132" y2="236" stroke="#111" stroke-width="1.5"/><line x1="132" y1="236" x2="72" y2="200" stroke="#111" stroke-width="1.5"/><line x1="190" y1="54" x2="72" y2="200" stroke="#111" stroke-width="1.8"/><line x1="190" y1="54" x2="250" y2="178" stroke="#111" stroke-width="1.8"/><line x1="190" y1="54" x2="312" y2="212" stroke="#111" stroke-width="1.8"/><line x1="190" y1="54" x2="132" y2="236" stroke="#111" stroke-width="1.8"/><line x1="190" y1="54" x2="192" y2="207" stroke="#111" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="192" y1="207" x2="281" y2="195" stroke="#111" stroke-width="2"/><line x1="190" y1="54" x2="281" y2="195" stroke="#111" stroke-width="2"/><path d="M192 193 L206 193 L206 207" fill="none" stroke="#111" stroke-width="1.2"/><text x="184" y="46" font-size="13">V</text><text x="180" y="226" font-size="13">O</text><text x="285" y="192" font-size="13">M</text><text x="58" y="214" font-size="12">A</text><text x="250" y="172" font-size="12">B</text><text x="316" y="226" font-size="12">C</text><text x="118" y="250" font-size="12">D</text></svg><div class="fig-cap">V 在中心 O 上方，M 是底边中点；△VOM 是直角三角形。</div></div></div>
+</div>
+<p class="small">二面角与高常在同一题出现：先用二面角求斜高/角度，再把高放回直角三角形。</p>
+<div class="practice">
+<h2 class="practice-title"><mark class="y">练习 3 · 二面角与角锥的高</mark> <span class="badge b3">3D</span></h2>
+<p class="practice-note">原题截图位置。先自己作答；答案在下一页。</p>
+<div class="qplaceholder">在此放入题库原题截图（上方居中）</div>
+</div>
+<div class="answer">
+<h2 class="answer-title"><mark class="y">答案 3 · 二面角与角锥的高（做 (b)(ii)(iii)）</mark> <span class="badge b3">3D</span></h2>
+<div class="framework"><b>答题框架</b><div class="fline"><b>大 Step 1 · 找交线与两条垂线</b><br><span class="purpose">交线 BE；取 BE 中点 P、CD 中点 Q，证明 A'P⊥BE、QP⊥BE。</span></div><div class="fline"><b>大 Step 2 · 在△A'PQ 补三边</b><br><span class="purpose">用等边三角形、矩形和 Pythagoras 求 A'P、PQ、A'Q。</span></div><div class="fline"><b>大 Step 3 · 余弦公式求二面角</b><br><span class="purpose">三边已知，用余弦公式求 ∠A'PQ。</span></div><div class="fline"><b>大 Step 4 · 用二面角求高，再算体积</b><br><span class="purpose">高 = A'P sin(二面角)；V = ⅓ × 底面积 × 高。</span></div></div>
+<div class="biggroup"><h4>大 Step 1 · 找交线与两条垂线</h4>
+<div class="substep"><span class="snum">1.1</span><div>由 (a) 的二次方程 (x−2)(x−10)=0；x=10 不合图形，故 x=2。</div></div>
+<div class="substep"><span class="snum">1.2</span><div>由 (b)(i)：A'D² = 6²+2²−2·6·2cos40°，A'D = 4.649… cm。</div></div>
+<div class="substep"><span class="snum">1.3</span><div>P 是 BE 中点，Q 是 CD 中点。由对称性，A'P⊥BE，QP⊥BE，所以二面角是 ∠A'PQ。<span class="why">作用：把“两个平面”化成同一个三角形里的一个角。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 2 · 在△A'PQ 补三边</h4>
+<div class="substep"><span class="snum">2.1</span><div>A'P = A'E sin60° = 6·sin60° = 3√3 cm。</div></div>
+<div class="substep"><span class="snum">2.2</span><div>PQ = 两平行线 BE、CD 的距离 = x sin60° = √3 cm。</div></div>
+<div class="substep"><span class="snum">2.3</span><div>DQ = CD/2 = 2 cm；A'Q² = A'D² + DQ²，A'Q = 4.197… cm。<span class="why">作用：三边齐了，才能用余弦公式。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 3 · 用余弦公式求二面角</h4>
+<div class="substep"><span class="snum">3.1</span><div>cos∠A'PQ = (PQ² + A'P² − A'Q²) / (2·PQ·A'P)</div></div>
+<div class="substep"><span class="snum">3.2</span><div>≈ (3 + 27 − 17.61) / (2·√3·3√3) ≈ 0.6883，所以 ∠A'PQ ≈ 46.5°。<span class="why">作用：得到侧面 A'BE 与底面 BCDE 的夹角。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 4 · 求高与体积</h4>
+<div class="substep"><span class="snum">4.1</span><div>高 = A'P sin∠A'PQ = 3√3·sin46.5° ≈ 3.7706 cm。<span class="why">作用：把斜高 A'P 分解成垂直高度。</span></div></div>
+<div class="substep"><span class="snum">4.2</span><div>底面积 BCDE = 5√3 cm²；V = ⅓ × 5√3 × 3.7706 ≈ 10.9 cm³。<span class="why">作用：用“三分之一底面积乘高”求体积。</span></div></div></div>
+<div class="answer-final">答案：(b)(ii) ≈ 46.5°；(b)(iii) ≈ 10.9 cm³。</div>
+</div>
+
+<h2 class="newpage" id="measure"><mark class="g">7. 三角测量：仰角与俯角</mark> <span class="badge b3">3D</span></h2>
+<div class="theorem">
+<h3>仰角 / 俯角</h3>
+<p>仰角是视线在水平线之上，俯角是视线在水平线之下。把观察点、物体底部和物体顶部放进同一个直角三角形。</p>
+<div class="formula">tan θ = 高度 / 水平距离</div>
+<div class="fig-row"><div class="fig"><svg viewBox="0 0 360 210"><line x1="25" y1="165" x2="338" y2="165" stroke="#111" stroke-width="1.6"/><line x1="70" y1="165" x2="260" y2="165" stroke="#111" stroke-width="2"/><line x1="260" y1="165" x2="260" y2="55" stroke="#111" stroke-width="2"/><line x1="70" y1="165" x2="260" y2="55" stroke="#111" stroke-width="2.2"/><path d="M260 150 L244 150 L244 165" fill="none" stroke="#111" stroke-width="1.2"/><path d="M94 165 A24 24 0 0 0 88 151" fill="none" stroke="#111" stroke-width="1.2"/><text x="260" y="45" font-size="13">P</text><text x="60" y="160" font-size="13">A</text><text x="250" y="183" font-size="13">C</text><text x="100" y="150" font-size="13">θ</text><text x="150" y="157" font-size="11" fill="#555">水平距離</text><text x="266" y="112" font-size="12">h</text></svg><div class="fig-cap">θ 是仰角；高度 h 与水平距离构成直角三角形。</div></div><div><p class="small">若题目有两个观察点，先分别写 tan 关系，再用地面上的距离/方向把它们连起来。</p></div></div>
+</div>
+<div class="practice">
+<h2 class="practice-title"><mark class="y">练习 4 · 三角测量</mark> <span class="badge b3">3D</span></h2>
+<p class="practice-note">原题截图位置。先自己作答；答案在下一页。</p>
+<div class="qplaceholder">在此放入题库原题截图（上方居中）</div>
+</div>
+<div class="answer">
+<h2 class="answer-title"><mark class="y">答案 4 · 三角测量</mark> <span class="badge b3">3D</span></h2>
+<div class="framework"><b>答题框架</b><div class="fline"><b>大 Step 1 · 每个仰角建一个直角三角形</b><br><span class="purpose">从 A 看 P 用 α，从 B 看 P 用 β。</span></div><div class="fline"><b>大 Step 2 · 写 tan 关系</b><br><span class="purpose">x = h/tanα，y = h/tanβ。</span></div><div class="fline"><b>大 Step 3 · 用地面三角形连接 x、y、400</b><br><span class="purpose">AC 向北，AB 向东，所以 ∠CAB=90°。</span></div><div class="fline"><b>大 Step 4 · 代入 α、β 解 h</b><br><span class="purpose">把 x、y 用 h 表示，代入 Pythagoras。</span></div></div>
+<div class="biggroup"><h4>大 Step 1 · 每个仰角建一个直角三角形</h4>
+<div class="substep"><span class="snum">1.1</span><div>从 A 看 P：水平距离 AC=x，垂直高度 PC=h，仰角 α，所以 tanα = h/x。</div></div>
+<div class="substep"><span class="snum">1.2</span><div>从 B 看 P：水平距离 BC=y，垂直高度 PC=h，仰角 β，所以 tanβ = h/y。<span class="why">作用：把两个仰角分别变成 h 与 x、y 的关系。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 2 · 写 tan 关系</h4>
+<div class="substep"><span class="snum">2.1</span><div>(a)(i) x = h / tanα。</div></div>
+<div class="substep"><span class="snum">2.2</span><div>(a)(ii) y = h / tanβ。<span class="why">作用：把未知水平距离写成 h 的函数。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 3 · 用地面三角形连接</h4>
+<div class="substep"><span class="snum">3.1</span><div>AC 向北，AB 向东，所以 ∠CAB=90°，△ABC 是直角三角形。</div></div>
+<div class="substep"><span class="snum">3.2</span><div>因此 x² + 400² = y²。<span class="why">作用：把两个观察点的水平距离连起来。</span></div></div></div>
+<div class="biggroup"><h4>大 Step 4 · 解 h</h4>
+<div class="substep"><span class="snum">4.1</span><div>α=60°，β=30°：x = h/√3，y = √3h。</div></div>
+<div class="substep"><span class="snum">4.2</span><div>(h/√3)² + 400² = (√3h)² → h²/3 + 160000 = 3h² → (8/3)h² = 160000 → h² = 60000。</div></div>
+<div class="substep"><span class="snum">4.3</span><div>h = 100√6 ≈ 244.9 ≈ 245 m（3 s.f.）。<span class="why">作用：把几何关系收束成题目要求的高度。</span></div></div></div>
+<div class="answer-final">答案：(a)(i) x = h/tanα；(a)(ii) y = h/tanβ；(b) h ≈ 245 m。</div>
+</div>
+
+<h2 class="cheat" id="cheat"><mark class="g">8. 公式速查表</mark></h2>
+<table>
+<tr><th style="width:26%">题型</th><th style="width:42%">关键动作</th><th>公式 / 结果</th></tr>
+<tr><td>线面角</td><td>作垂线，找垂足，连投影</td><td>tan θ = 高度 / 投影长度</td></tr>
+<tr><td>二面角</td><td>找交线；两平面内作垂直于交线的线</td><td>两垂线的夹角</td></tr>
+<tr><td>三垂线定理</td><td>VO⊥π，OM⊥l</td><td>VM⊥l；∠VMO 是二面角</td></tr>
+<tr><td>正角锥的高</td><td>连顶点与底面中心</td><td>VO² = VA² − OA²</td></tr>
+<tr><td>仰角/俯角</td><td>视线、水平线、物体高度组成直角三角形</td><td>tan θ = 高度 / 水平距离</td></tr>
+<tr><td>异面直线</td><td>平移其中一条，使两线相交</td><td>余弦公式；取锐角</td></tr>
+</table>
+<div class="tool"><b>做完题检查：</b>① 角是否在合理范围？② 有没有把斜棱当高？③ 二面角的两条垂线是否交于同一点？④ 答案精度是否符合题目要求？</div>
+</body></html>
